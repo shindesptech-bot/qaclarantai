@@ -7,13 +7,14 @@ import './site-chrome.css'
 import { LOGIN_URL } from '@/components/home/links'
 
 /* The single shared site header, used on every public page (home, pricing, use-cases,
-   blog, ...). Same Clarant design as the homepage header. Exactly six menu items:
+   blog, ...). Same Clarant design as the homepage header. Five menu items:
 
-     Product   -> /#product     Features -> /#features   Use Cases -> /use-cases
-     Pricing   -> /pricing       FAQ      -> /#faq        Blog      -> /blog
+     Product -> /#product   Features -> /#features   Use Cases -> /use-cases
+     Pricing -> /pricing     Blog     -> /blog
 
    Homepage-section links use root-relative "/#id" so they resolve (navigate home,
-   then scroll) from ANY page. Pricing always opens the separate /pricing page. */
+   then scroll) from ANY page. Pricing always opens the separate /pricing page.
+   The FAQ page/section (/#faq) still exists; it's just no longer a header nav item. */
 
 type NavItem = { label: string; href: string; route?: boolean }
 
@@ -22,7 +23,6 @@ const NAV: NavItem[] = [
   { label: 'Features', href: '/#features' },
   { label: 'Use Cases', href: '/use-cases', route: true },
   { label: 'Pricing', href: '/pricing', route: true },
-  { label: 'FAQ', href: '/#faq' },
   { label: 'Blog', href: '/blog', route: true },
 ]
 

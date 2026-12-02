@@ -48,7 +48,14 @@
 .clarant-chrome .btn-sm{min-height:40px;padding:0 16px;font-size:var(--t-small)}
 
 /* ---------- header ---------- */
-.clarant-chrome .nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+/* Sticky must live on the header WRAPPER, not .nav: .nav's parent (.clarant-chrome)
+   is only header-height, so sticky on .nav never engages across the page. The
+   wrapper's parent is <body>, which is tall, so the whole header sticks. The footer
+   also uses .clarant-chrome, hence the `:has(> .nav)` scope — header only.
+   (Body's overflow-x is `clip`, not `hidden`, in globals.css so it isn't a scroll
+   container that would break this.) */
+.clarant-chrome:has(> .nav){position:sticky;top:0;z-index:100}
+.clarant-chrome .nav{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .clarant-chrome .nav-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 var(--pad)}
 .clarant-chrome .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:var(--t-lead);letter-spacing:-.03em;flex-shrink:0;color:var(--ink)}
 .clarant-chrome .brand img{height:26px;width:auto}
