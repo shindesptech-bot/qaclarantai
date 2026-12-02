@@ -3,8 +3,10 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { initHomeMotion } from './motion'
 
-/* Wraps the homepage in its scoped root (.clarant-home) and starts the homepage's scripted parts once it is on the page. */
-export default function HomeMotion({ children }: { children: ReactNode }) {
+/* Wraps a Clarant page in its scoped root (.clarant-home / .clarant-pricing) and starts the
+   scripted parts once it is on the page. On the pricing page only the mobile menu runs; the
+   hero / flow / prep pieces no-op because their anchor elements are absent. */
+export default function HomeMotion({ children, rootClassName = 'clarant-home' }: { children: ReactNode; rootClassName?: string }) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -13,7 +15,7 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <div className="clarant-home" ref={ref}>
+    <div className={rootClassName} ref={ref}>
       {children}
     </div>
   )

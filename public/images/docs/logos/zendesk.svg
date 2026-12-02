@@ -1,0 +1,5 @@
+<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zendesk">
+  <!-- ponytail: stylized Zendesk mark (triangle + mirrored curve, brand green #03363D); swap for official asset if added to logos/ -->
+  <path fill="#03363D" d="M18.6 11.8V33H5C5 21.3 11.1 11.8 18.6 11.8z"/>
+  <path fill="#03363D" d="M21.4 29V7.9h13.6C35 19.7 28.9 29 21.4 29z"/>
+</svg>

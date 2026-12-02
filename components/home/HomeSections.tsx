@@ -1,53 +1,44 @@
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties } from 'react'
 import { prisma } from '@/lib/prisma'
-import { FAQS, QUOTES, type QuoteItem } from '@/lib/data'
+import { QUOTES } from '@/lib/data'
 import { CALENDLY_URL, LOGIN_URL } from './links'
-import HomePricing from './HomePricing'
 import { Check, CheckSmall } from './HomeHero'
 
 /* The homepage sections below the hero, in the order of the Clarant design reference.
-   Presentation follows the reference; the data comes from the same sources the old homepage used
-   (published testimonials, the pricing tiers, the FAQ list), so the content stays managed in one place. */
+   Presentation and copy follow the reference index.html; testimonials come from the same
+   published-testimonials source the site already uses (with the reference quotes as fallback). */
 
 const sr = { className: 'sr' } as const
 
-/* ---------- connect strip: the integrations marquee under the hero (logos are the brands' own marks) ---------- */
-const CONNECT: { name: string; src: string }[] = [
-  { name: 'Microsoft Teams', src: '/assets/home/logos/teams.svg' },
-  { name: 'Jira', src: '/assets/home/logos/connect/jira.svg' },
-  { name: 'Linear', src: '/assets/home/logos/connect/linear.svg' },
-  { name: 'Monday.com', src: '/assets/home/logos/monday.svg' },
-  { name: 'Stripe', src: '/assets/home/logos/connect/stripe.svg' },
-  { name: 'Box', src: '/assets/home/logos/connect/box.svg' },
-  { name: 'Calendly', src: '/assets/home/logos/connect/calendly.svg' },
-  { name: 'Asana', src: '/assets/home/logos/connect/asana.svg' },
-  { name: 'ClickUp', src: '/assets/home/logos/connect/clickup.svg' },
-]
-
+/* ---------- proof strip: "Trusted by business leaders" (reference index.html) ---------- */
 export function ProofStrip() {
-  const items = CONNECT.map((t) => (
-    <li key={t.name}>
-      <img src={t.src} alt={t.name} width={22} height={22} loading="lazy" />
-      <span>{t.name}</span>
-    </li>
-  ))
   return (
-    <section className="connect" id="customers" aria-labelledby="connect-h">
-      <div className="connect-head">
-        <h2 id="connect-h" className="connect-title">Connect everything</h2>
-        <p className="connect-note">30+ native connectors. Add your own with the API.</p>
-      </div>
-      <div className="connect-marquee">
-        <div className="connect-track">
-          <ul className="connect-group">{items}</ul>
-          {/* second copy only drives the seamless loop on desktop; screen readers and phones get the first copy */}
-          <ul className="connect-group connect-dup" aria-hidden="true">{items}</ul>
-        </div>
-      </div>
+    <section className="proof-strip" id="customers" aria-labelledby="customers-h">
+      <h2 id="customers-h">Trusted by <b>business leaders</b> at growing companies</h2>
+      <ul className="logos" aria-label="Companies whose leaders use Clarant">
+        <li><span className="co"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg>Halden</span></li>
+        <li><span className="co"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" /></svg>Brightmoor</span></li>
+        <li><span className="co"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 6l10 5 10-5-4 13-6-5-6 5z" /></svg>Kestrel</span></li>
+        <li><span className="co"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.6} aria-hidden="true"><circle cx="9" cy="12" r="6" /><circle cx="15" cy="12" r="6" /></svg>Ostra Labs</span></li>
+        <li><span className="co"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l9 16H3z" /><path d="M11 18h2v4h-2z" /></svg>Fernhill</span></li>
+        <li><span className="co"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" aria-hidden="true"><path d="M2 8c3.3-3 6.7 3 10 0s6.7-3 10 0M2 16c3.3-3 6.7 3 10 0s6.7-3 10 0" /></svg>Tidewell</span></li>
+      </ul>
     </section>
   )
 }
+
+/* Reference FAQ copy, kept local so the visible questions and the FAQPage schema (app/page.tsx) stay in step. */
+export const HOME_FAQS: { q: string; a: string }[] = [
+  { q: 'Will it send anything without me?', a: 'No. Clarant drafts replies, nudges and CRM updates, and waits for your approval. You can turn on auto-send for specific routine actions later, and turn it off at any time.' },
+  { q: 'How is this different from Copilot or Gemini in my inbox?', a: 'Those assistants answer when you ask, inside one app. Clarant works across all your tools, all day, without being asked. It tracks who owes what, notices when something slips, and brings it to you with the next step ready.' },
+  { q: 'Couldn’t we build this ourselves with AI agents?', a: 'You could build a morning summary. The hard part is the rest: connecting people, accounts and promises across email, chat, meetings, CRM and projects, keeping that picture current all day, and knowing which three things out of three hundred need you. That is the whole product, and it is ready the day you connect your inbox.' },
+  { q: 'What does Clarant read?', a: 'Only the tools you connect, and you can exclude specific labels, channels or people. It reads to find decisions, commitments and risks. Your data is not used to train AI models.' },
+  { q: 'Does my team need to install anything?', a: 'No. Nudges you approve arrive in the tools your team already uses, such as Slack, email or Asana.' },
+  { q: 'Does it work for a whole leadership team?', a: 'Yes. On the Enterprise plan each leader connects their own accounts and keeps their own list, and the team shares one record of what was decided and who owns what.' },
+  { q: 'How long does setup take?', a: 'Connecting your inbox and calendar takes a few minutes. Clarant builds its first picture of your company within the first day and gets sharper as you add tools.' },
+  { q: 'What happens to my data if I cancel?', a: 'You can disconnect any tool at any time. When you cancel, your data is deleted within 30 days.' },
+]
 
 /* ---------- integrations: tools in, next steps out ---------- */
 const TOOLS: { tool: string; name: string; file: string; ext?: 'png' }[] = [
@@ -409,7 +400,7 @@ export function Security() {
         </div>
       </div>
       <div className="cells facts">
-        <div><h3>SOC 2 Type II</h3><p className="small"><span className="tbd">[Independently audited controls. The report is available under NDA.]</span></p></div>
+        <div><h3>SOC 2 Type II</h3><p className="small">Independently audited controls. The report is available under NDA.</p></div>
         <div><h3>Approval by default</h3><p className="small">Drafts wait for you. Auto-send is opt-in and can be switched off at any time.</p></div>
         <div><h3>You choose what it sees</h3><p className="small">Connect tool by tool. <span className="tbd">[Exclude labels, channels or people.]</span> Disconnect anytime.</p></div>
         <div><h3>Encrypted</h3><p className="small"><span className="tbd">[In transit and at rest, with SSO and SCIM for your team.]</span></p></div>
@@ -474,20 +465,7 @@ export async function Proof() {
   )
 }
 
-/* ---------- pricing: the tiers come from the same list as before (client component for the billing switch) ---------- */
-export function Pricing() {
-  return (
-    <section className="sec" id="pricing">
-      <div className="sec-head">
-        <h2 className="h2">Free for 14 days. Then $99 a month.</h2>
-        <p className="lead">You get the full product from day one, with every app included. On day 15 your trial carries on as Pro. Bringing the whole leadership team? That’s Enterprise.</p>
-      </div>
-      <HomePricing />
-    </section>
-  )
-}
-
-/* ---------- FAQ ---------- */
+/* ---------- FAQ (reference copy; pricing is now its own page at /pricing) ---------- */
 export function FAQ() {
   return (
     <section className="sec" id="faq">
@@ -497,7 +475,7 @@ export function FAQ() {
           <p className="lead">Something else? <a href="mailto:support@clarant.ai">Talk to a person</a>.</p>
         </div>
         <div>
-          {FAQS.map((f, i) => (
+          {HOME_FAQS.map((f, i) => (
             <details key={f.q} open={i === 0}>
               <summary>{f.q}<span className="pm" aria-hidden="true" /></summary>
               <p>{f.a}</p>

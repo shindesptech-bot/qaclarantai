@@ -8,6 +8,7 @@ export function Providers({ children }: { children: ReactNode }) {
     <ThemeProvider
       attribute="data-theme"
       defaultTheme="light"
+      forcedTheme="light"
       enableSystem={false}
       storageKey="atg-theme"
     >

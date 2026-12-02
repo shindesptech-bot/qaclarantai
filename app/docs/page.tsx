@@ -60,6 +60,13 @@ const GUIDES = [
     title: 'Box Integration Setup Guide',
     desc: 'Connect Box to Clarant — install the integration, grant access, confirm the tools loaded, ask questions over your Box files and folders with citations, and manage or remove the connection.',
   },
+  {
+    href: '/docs/zendesk-setup-guide',
+    eyebrow: 'Connector',
+    logo: '/images/docs/logos/zendesk.svg',
+    title: 'Zendesk Integration Setup Guide',
+    desc: 'Connect Zendesk Support to Clarant — create a one-time OAuth client, authorize your account, then search tickets, look up customers, and manage support data with natural language and citations.',
+  },
 ]
 
 export default function DocsIndexPage() {

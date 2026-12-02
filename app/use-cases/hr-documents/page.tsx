@@ -74,8 +74,8 @@ const EXPLAINED = [
   {
     kicker: 'How it works', n: '01',
     heading: 'From HR documents to verified answers, automatically.',
-    body: 'Upload or connect your HR repository and Clarant indexes every document, extracts key information, and builds an intelligent knowledge base. Employees and HR professionals simply ask a question and receive an answer with the exact document and section cited.',
-    bullets: ['Ingests PDFs, Word documents, spreadsheets, and HR portals', 'Indexes employee handbooks, policies, offer letters, and training guides', 'Answers questions in plain English with source citations', 'Supports enterprise-wide HR knowledge management AI'],
+    body: 'Upload or connect your HR repository and Clarant indexes every document, extracts key information, and builds an intelligent knowledge base. Employees and HR professionals simply ask a question and receive an answer with the exact document and sections cited.',
+    bullets: ['Ingests PDFs, Word documents, spreadsheets, and HR portals', 'Indexes employee handbook, policies, offer letters, and training guides', 'Answers questions in plain English with source citations', 'Supports enterprise-wide HR knowledge management AI'],
     placeholder: 'Cited answer',
     img: '/images/From-HR-documents-to-verified-answers-automatically.png',
     imgAlt: 'AI Tool for HR Documents — reads employee handbooks and policies, extracts key information, returns cited answers',

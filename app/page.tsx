@@ -1,14 +1,14 @@
 import PageAnimations from '@/components/ui/PageAnimations'
 import JsonLd         from '@/components/seo/JsonLd'
-import { FAQS }       from '@/lib/data'
 import type { Metadata } from 'next'
 import '@/components/home/home.css'
 import HomeMotion     from '@/components/home/HomeMotion'
 import HomeHero       from '@/components/home/HomeHero'
-import { HomeNav, HomeFooter } from '@/components/home/HomeChrome'
+import SiteHeader     from '@/components/layout/SiteHeader'
+import SiteFooter     from '@/components/layout/SiteFooter'
 import {
   ProofStrip, Integrations, Problem, Product, Meetings,
-  Compare, How, Security, Proof, Pricing, FAQ, Close,
+  Compare, How, Security, Proof, FAQ, Close, HOME_FAQS,
 } from '@/components/home/HomeSections'
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: FAQS.map((f) => ({
+  mainEntity: HOME_FAQS.map((f) => ({
     '@type': 'Question',
     name: f.q,
     acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -37,10 +37,10 @@ export default function HomePage() {
   return (
     <>
       <PageAnimations />
-      {FAQS.length > 0 && <JsonLd data={faqSchema} />}
+      {HOME_FAQS.length > 0 && <JsonLd data={faqSchema} />}
+      <SiteHeader />
       <HomeMotion>
         <a className="skip" href="#main">Skip to content</a>
-        <HomeNav />
         <main id="main">
           <div className="frame" id="top">
             <HomeHero />
@@ -53,13 +53,12 @@ export default function HomePage() {
             <How />
             <Security />
             <Proof />
-            <Pricing />
             <FAQ />
             <Close />
           </div>
         </main>
-        <HomeFooter />
       </HomeMotion>
+      <SiteFooter />
     </>
   )
 }

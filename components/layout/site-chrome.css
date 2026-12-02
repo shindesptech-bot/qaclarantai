@@ -1,0 +1,100 @@
+/* ============================================================================
+   Site chrome — the single shared header + footer used on EVERY public page
+   (home, pricing, use-cases, blog, docs, ...). Same Clarant design as the
+   homepage header, self-contained under .clarant-chrome so it renders identically
+   wherever it is placed, independent of the page's own styles. Light theme only.
+   Tokens mirror components/home/home.css (brand #0B6E99) and reuse the project's
+   loaded Besley / Hanken Grotesk fonts.
+   ========================================================================== */
+
+.clarant-chrome{
+  --white:#FFFFFF;
+  --black:#0B0D0E;
+  --brand:#0B6E99;
+  --cta:var(--brand);
+  --bg:var(--white);
+  --sunk:color-mix(in srgb,var(--black) 5%,var(--white));
+  --ink:var(--black);
+  --ink-2:color-mix(in srgb,var(--black) 74%,var(--white));
+  --ink-3:color-mix(in srgb,var(--black) 64%,var(--white));
+  --line:color-mix(in srgb,var(--black) 13%,var(--white));
+  --line-soft:color-mix(in srgb,var(--black) 8%,var(--white));
+  --line-strong:color-mix(in srgb,var(--black) 52%,var(--white));
+  --cta-hover:color-mix(in srgb,var(--cta) 82%,var(--black));
+  --cta-press:color-mix(in srgb,var(--cta) 68%,var(--black));
+  --r-ctl:10px; --r-tag:6px;
+  --font:var(--font-hanken-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display:var(--font-besley), Georgia, "Times New Roman", serif;
+  --t-lead:1.25rem; --t-md:1.125rem; --t-small:.875rem; --t-micro:.8125rem;
+  --pad:clamp(20px,4.4vw,56px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  font-family:var(--font);color:var(--ink);
+}
+.clarant-chrome *{box-sizing:border-box}
+.clarant-chrome a{color:inherit;text-decoration:none}
+.clarant-chrome a:hover{opacity:1}
+.clarant-chrome img,.clarant-chrome svg{display:block}
+.clarant-chrome :focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+.clarant-chrome .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- buttons ---------- */
+.clarant-chrome .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r-ctl);font-weight:600;font-size:1rem;line-height:1;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .12s var(--ease)}
+.clarant-chrome .btn:active{transform:translateY(1px)}
+.clarant-chrome .btn-primary{background:var(--cta);color:var(--white)}
+.clarant-chrome .btn-primary:hover{background:var(--cta-hover)}
+.clarant-chrome .btn-primary:active{background:var(--cta-press)}
+.clarant-chrome .btn-line{border-color:var(--line-strong);background:transparent;color:var(--ink)}
+.clarant-chrome .btn-line:hover{border-color:var(--ink);background:var(--sunk)}
+.clarant-chrome .btn-sm{min-height:40px;padding:0 16px;font-size:var(--t-small)}
+
+/* ---------- header ---------- */
+.clarant-chrome .nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.clarant-chrome .nav-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 var(--pad)}
+.clarant-chrome .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:var(--t-lead);letter-spacing:-.03em;flex-shrink:0;color:var(--ink)}
+.clarant-chrome .brand img{height:26px;width:auto}
+.clarant-chrome .nav-links{display:flex;gap:4px}
+.clarant-chrome .nav-links a{font-size:var(--t-small);font-weight:500;color:var(--ink-2);text-decoration:none;padding:10px 12px;border-radius:var(--r-tag);white-space:nowrap;transition:color .15s var(--ease),background-color .15s var(--ease)}
+.clarant-chrome .nav-links a:hover{color:var(--ink);background:var(--sunk)}
+.clarant-chrome .nav-links a[aria-current="page"]{color:var(--ink);background:var(--sunk)}
+.clarant-chrome .nav-cta{display:flex;align-items:center;gap:6px}
+.clarant-chrome .nav-cta .signin{font-size:var(--t-small);font-weight:500;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:var(--r-tag)}
+.clarant-chrome .nav-cta .signin:hover{background:var(--sunk)}
+.clarant-chrome .menu-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line-strong);border-radius:var(--r-ctl);background:transparent;color:var(--ink);cursor:pointer}
+.clarant-chrome .menu-btn .i-close,.clarant-chrome .menu-btn[aria-expanded="true"] .i-menu{display:none}
+.clarant-chrome .menu-btn[aria-expanded="true"] .i-close{display:inline}
+.clarant-chrome .mnav{display:flex;flex-direction:column;padding:0 var(--pad) 12px;border-top:1px solid var(--line);background:var(--bg);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}
+.clarant-chrome .mnav[hidden]{display:none}
+.clarant-chrome .mnav a{padding:14px 0;border-bottom:1px solid var(--line-soft);text-decoration:none;font-weight:500;font-size:var(--t-md);color:var(--ink)}
+.clarant-chrome .mnav a:last-child{border-bottom:0;font-weight:600}
+
+/* ---------- footer ---------- */
+.clarant-chrome footer{border-top:1px solid var(--line);background:var(--bg)}
+.clarant-chrome .f-in{max-width:1240px;margin:0 auto;border-inline:1px solid var(--line)}
+.clarant-chrome .fgrid{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));gap:32px;padding:48px var(--pad) 40px}
+.clarant-chrome .fgrid h2{font-size:var(--t-micro);font-weight:600;color:var(--ink-3);margin:0 0 12px}
+.clarant-chrome .fgrid .brand{font-size:var(--t-lead)}
+.clarant-chrome .fgrid ul{display:flex;flex-direction:column;gap:4px;font-size:var(--t-small);list-style:none;margin:0;padding:0}
+.clarant-chrome .fgrid ul a{display:inline-block;padding:4px 0;text-decoration:none;color:var(--ink-2)}
+.clarant-chrome .fgrid ul a:hover{color:var(--ink);text-decoration:underline}
+.clarant-chrome .f-tag{font-size:var(--t-small);line-height:1.5;color:var(--ink-2);margin:12px 0 0;max-width:26em}
+.clarant-chrome .fbase{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:20px var(--pad);border-top:1px solid var(--line);font-size:var(--t-micro);color:var(--ink-3)}
+.clarant-chrome .fbase a{color:inherit;text-decoration:none}
+.clarant-chrome .fbase a:hover{color:var(--ink);text-decoration:underline}
+
+/* ---------- responsive ---------- */
+@media (min-width:901px){.clarant-chrome .mnav{display:none}}
+@media (max-width:1080px){.clarant-chrome .nav-links a{padding-inline:8px}}
+@media (max-width:900px){
+  .clarant-chrome .nav-links,.clarant-chrome .nav-cta .signin{display:none}
+  .clarant-chrome .menu-btn{display:inline-flex;width:44px;height:44px}
+  .clarant-chrome .nav-cta .btn-sm{min-height:44px}
+  .clarant-chrome .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .clarant-chrome .fgrid > div:first-child{grid-column:1/-1}
+  .clarant-chrome .fgrid ul{gap:0}
+  .clarant-chrome .fgrid ul a{padding:12px 0}
+}
+@media (max-width:1240px){.clarant-chrome .f-in{border-inline:0}}
+@media (max-width:520px){
+  .clarant-chrome .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clarant-chrome .nav-cta .btn{padding:0 12px}
+}
