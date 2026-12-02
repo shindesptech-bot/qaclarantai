@@ -10,7 +10,7 @@ import Figure from '../Figure'
 export const metadata: Metadata = {
   title: 'HubSpot Integration Setup Guide | Clarant',
   description:
-    'Learn how to connect HubSpot to Clarant, configure access, and search CRM information with AI-powered answers and source citations.',
+    'Learn how to connect HubSpot to Clarant, configure acces, and search CRM information with AI-powered answers and source citations.',
   alternates: { canonical: '/docs/hubspot-setup-guide' },
 }
 
