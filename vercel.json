@@ -1,3 +1,4 @@
+
 {
   "framework": "nextjs",
   "buildCommand": "npm run build",
@@ -10,7 +11,7 @@
   "crons": [
     {
       "path": "/api/cron/publish-scheduled",
-      "schedule": "* * * * *"
+      "schedule": "0 9 * * *"
     }
   ]
 }
